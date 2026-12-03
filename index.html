@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7P4PZQ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revistas de Linguística — Monitoramento de Chamadas</title>
+  <meta name="description" content="Monitoramento de chamadas abertas, dossiês temáticos e periódicos científicos de acesso aberto em Linguística.">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Source Serif 4 e IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            paper: '#F5F3EE',
+            folio: '#FFFEFD',
+            ledger: '#EFECE6',
+            ink: '#1C1917',
+            graphite: '#57534E',
+            rule: '#DFDAD0',
+            rubric: '#8F2D24',
+            rubricDark: '#702019',
+            botanical: '#244A3D',
+            prussian: '#1F3A56',
+            ochre: '#8C621D',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F3EE;
+      background-image:
+        radial-gradient(rgba(28, 25, 23, 0.028) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .double-rule-top {
+      border-top: 3px double #1C1917;
+    }
+    .double-rule-bottom {
+      border-bottom: 3px double #1C1917;
+    }
+    .editorial-card {
+      background-color: #FFFEFD;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    .editorial-card:hover {
+      border-color: #1C1917;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.05);
+    }
+    .archival-input {
+      background-color: #FFFFFF;
+      border: 1px solid #DFDAD0;
+      border-radius: 2px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .archival-input:focus {
+      outline: none;
+      border-color: #8F2D24;
+      background-color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="text-ink font-serif antialiased selection:bg-rubric/15 selection:text-rubric">
+
+  <!-- Faixa Superior / Colofão de Navegação -->
+  <nav class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-13 py-2.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Emblema SVG: Árvore Sintática Minimalista -->
+        <div class="w-8 h-8 border border-ink bg-folio flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="4.5" r="1.8" fill="#8F2D24" stroke="#8F2D24" />
+            <path d="M12 6.5L6.5 12.5M12 6.5L17.5 12.5M17.5 12.5L13.5 18.5M17.5 12.5L21 18.5" stroke-linecap="square" />
+            <circle cx="6.5" cy="13.5" r="1.3" fill="currentColor" />
+            <circle cx="13.5" cy="19" r="1.3" fill="currentColor" />
+            <circle cx="21" cy="19" r="1.3" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-2.5 flex-wrap">
+          <span class="font-display font-bold text-xl tracking-tight text-ink leading-none">Revistas de Linguística</span>
+          <span class="hidden sm:inline font-mono text-[11px] text-rubric tracking-tight">/lĩˈɡwistika/</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px]">
+        <!-- Status de Sincronização -->
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 border border-rule bg-folio text-botanical uppercase tracking-wider">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-botanical opacity-50"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-botanical"></span>
+          </span>
+          <span id="sync-status-label">Monitoramento Ativo</span>
+        </div>
+
+        <button type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-ink bg-folio hover:bg-ink hover:text-folio text-ink uppercase tracking-wider transition">
+          <span>+ Sugerir</span>
+        </button>
+
+        <button type="button" onclick="toggleDiagnosticPanel()" id="btn-toggle-diagnostic" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-rule bg-ledger/70 hover:border-ink text-ink uppercase tracking-wider transition">
+          <span>Diagnóstico</span>
+          <span id="diagnostic-badge" class="hidden px-1.5 py-0.2 bg-rubric text-folio text-[10px] font-semibold">0</span>
+        </button>
+
+        <button type="button" onclick="openAutomationModal()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 border border-rubric bg-rubric hover:bg-rubricDark text-folio uppercase tracking-wider transition">
+          <span>Automação</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho Editorial (Masthead + Ficha de Inscrição) -->
+  <header class="bg-folio border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+      <!-- Linha de Metadados de Edição -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 border-b border-ink font-mono text-[11px] uppercase tracking-[0.14em] text-graphite">
+        <span>Índice Editorial de Periódicos Científicos</span>
+        <span class="text-rubric font-medium">Referência: Qualis CAPES 2021–2024 • Portais Auditados</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Coluna Principal: Título Editorial e Sumário do Corpus -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-4">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-rubric font-medium">
+              § Catálogo Curado • Brasil &amp; Exterior
+            </p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.05] tracking-tight">
+              Periódicos em Linguística, <em class="font-normal italic text-rubric">ordenados</em> por titulação, periodicidade e alcance.
+            </h1>
+            <p class="text-graphite text-base sm:text-lg leading-relaxed max-w-2xl">
+              Repertório contínuo de revistas científicas nacionais e internacionais com verificação direta das diretrizes editoriais: exigências de titulação para autoria individual, periodicidade real e estrato histórico Qualis CAPES 2021–2024.
+            </p>
+          </div>
+
+          <!-- Faixa de Frequências do Corpus -->
+          <div class="pt-5 double-rule-top border-b border-rule py-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-graphite block">Corpus Total</span>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-total" class="font-display font-bold text-3xl text-ink leading-none">112</span>
+                <span class="font-mono text-[11px] text-graphite">títulos</span>
+              </div>
+            </div>
+            <div class="sm:border-l sm:border-rule sm:pl-4">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-botanical block">Âmbito Nacional</span>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-nacionais" class="font-display font-bold text-3xl text-botanical leading-none">59</span>
+                <span class="font-mono text-[11px] text-graphite">revistas</span>
+              </div>
+            </div>
+            <div class="sm:border-l sm:border-rule sm:pl-4">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-prussian block">Internacional</span>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-internacionais" class="font-display font-bold text-3xl text-prussian leading-none">53</span>
+                <span class="font-mono text-[11px] text-graphite">revistas</span>
+              </div>
+            </div>
+            <div class="sm:border-l sm:border-rule sm:pl-4">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-rubric block">Boletim Ativo</span>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-inscritos" class="font-display font-bold text-3xl text-rubric leading-none">0</span>
+                <span class="font-mono text-[11px] text-graphite">inscritos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legenda de Notação Linguística -->
+          <p class="font-mono text-[11px] text-graphite leading-relaxed">
+            <span class="text-ink font-semibold">NOTAÇÃO:</span>
+            <span class="text-botanical font-medium">[NAC]</span> Periódico brasileiro ·
+            <span class="text-prussian font-medium">[INT]</span> Periódico internacional ·
+            Filtros de subárea operam sobre o título e a ementa editorial.
+          </p>
+        </div>
+
+        <!-- Coluna Direita: Ficha de Inscrição (Estilo Ficha Catalográfica) -->
+        <div class="lg:col-span-5">
+          <div class="bg-paper/80 border border-ink p-6 sm:p-7 relative">
+            <div class="flex items-center justify-between border-b border-ink pb-3 mb-4">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-rubric font-semibold block">Ficha de Assinatura</span>
+                <h2 class="font-display text-2xl font-semibold text-ink leading-tight mt-0.5">Alertas por E-mail</h2>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-1 border border-rule bg-folio text-graphite">
+                RSS → MAIL
+              </span>
+            </div>
+
+            <p class="text-sm text-graphite leading-relaxed mb-5">
+              Indique sua titulação acadêmica para receber notificações apenas de chamadas e periódicos compatíveis com o seu perfil.
+            </p>
+
+            <form id="subscribe-form" class="space-y-3.5">
+              <div>
+                <label for="subscriber-email" class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">
+                  01. Endereço Eletrônico
+                </label>
+                <input type="email" id="subscriber-email" required placeholder="pesquisador@universidade.edu.br"
+                  class="archival-input w-full px-3.5 py-2.5 text-sm text-ink placeholder-graphite/60 font-serif">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="subscriber-titulacao" class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">
+                    02. Titulação
+                  </label>
+                  <select id="subscriber-titulacao" required class="archival-input w-full px-3 py-2.5 text-xs font-mono text-ink">
+                    <option value="Graduando">Graduando(a)</option>
+                    <option value="Mestrando">Mestrando(a)</option>
+                    <option value="Doutorando" selected>Doutorando(a)</option>
+                    <option value="Doutor">Doutor(a)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="subscriber-area" class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">
+                    03. Subárea
+                  </label>
+                  <select id="subscriber-area" class="archival-input w-full px-3 py-2.5 text-xs font-mono text-ink">
+                    <option value="Todas as áreas">Todas as subáreas</option>
+                    <option value="Linguística Teórica / Sintaxe">Sintaxe &amp; Fonologia</option>
+                    <option value="Sociolinguística & Diacronia">Socioling. &amp; Diacronia</option>
+                    <option value="Análise do Discurso & Semântica">Discurso &amp; Semântica</option>
+                    <option value="Linguística Aplicada">Linguística Aplicada</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-subscribe" class="w-full mt-1 px-4 py-3 bg-rubric hover:bg-rubricDark text-folio font-mono text-xs uppercase tracking-[0.15em] font-semibold transition flex items-center justify-center gap-2">
+                <span>Registrar Inscrição</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <div id="subscribe-feedback" class="hidden mt-3.5 p-3 text-xs leading-relaxed border"></div>
+
+            <div class="mt-5 pt-3 border-t border-dotted border-ink/40 flex items-center justify-between font-mono text-[11px] text-graphite">
+              <span id="backend-mode-indicator" class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-botanical"></span>
+                Alertas automáticos ativos
+              </span>
+              <button type="button" onclick="simulateDigestEmail()" class="text-rubric hover:underline font-medium shrink-0 ml-2">
+                Prévia do boletim
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- Painel Interativo: Diagnóstico -->
+    <section id="diagnostic-panel" aria-label="Diagnóstico de Busca e Conflitos" class="hidden bg-folio border-2 border-ochre p-5 sm:p-6 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-rule">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-ochre font-semibold block mb-1">
+            Auditoria Combinatória &amp; Integridade do Catálogo
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink">
+            Diagnóstico de Busca e Conflitos
+          </h2>
+          <p class="text-sm text-graphite mt-0.5">
+            Verifica links, datas, periodicidades e combinações de filtros na base sincronizada.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <button type="button" onclick="runDiagnosticSuite(true)" id="btn-run-diagnostic" class="px-3.5 py-2 bg-ochre hover:bg-ink text-folio uppercase tracking-wider font-semibold transition">
+            Rodar Bateria
+          </button>
+
+          <button type="button" onclick="autoFixAllIssues()" id="btn-autofix-issues" class="hidden px-3.5 py-2 bg-botanical hover:bg-ink text-folio uppercase tracking-wider font-semibold transition">
+            Corrigir Datas
+          </button>
+
+          <button type="button" onclick="clearDiagnosticReport()" class="px-3 py-2 border border-rule bg-paper hover:border-ink text-ink uppercase tracking-wider transition">
+            Limpar
+          </button>
+
+          <button type="button" onclick="toggleDiagnosticPanel()" class="px-2.5 py-2 border border-rule text-graphite hover:text-ink hover:border-ink" title="Fechar painel">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="diagnostic-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 font-mono">
+        <div class="p-3.5 bg-paper border border-rule">
+          <span class="text-[10px] uppercase tracking-wider text-graphite block">Combinações</span>
+          <span id="diag-combos-count" class="font-display text-2xl font-bold text-ink mt-0.5 block">0</span>
+        </div>
+        <div class="p-3.5 bg-rubric/5 border border-rubric/40">
+          <span class="text-[10px] uppercase tracking-wider text-rubric block">Erros</span>
+          <span id="diag-errors-count" class="font-display text-2xl font-bold text-rubric mt-0.5 block">0</span>
+        </div>
+        <div class="p-3.5 bg-ochre/10 border border-ochre/40">
+          <span class="text-[10px] uppercase tracking-wider text-ochre block">Pendências</span>
+          <span id="diag-warnings-count" class="font-display text-2xl font-bold text-ochre mt-0.5 block">0</span>
+        </div>
+        <div class="p-3.5 bg-botanical/5 border border-botanical/30">
+          <span class="text-[10px] uppercase tracking-wider text-botanical block">Consultas Vazias</span>
+          <span id="diag-empty-combos-count" class="font-display text-2xl font-bold text-botanical mt-0.5 block">0</span>
+        </div>
+      </div>
+
+      <div id="diagnostic-findings" class="space-y-2 max-h-80 overflow-y-auto pr-1 font-mono text-xs">
+        <p class="text-graphite py-4 text-center">Clique em <strong>Rodar Bateria</strong> para auditar filtros e registros.</p>
+      </div>
+    </section>
+
+    <!-- Abas de Fichário (Nacionais vs. Internacionais) + Alternador de Visualização -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-ink pb-0">
+      <div class="flex flex-wrap items-end gap-1" role="tablist" aria-label="Divisão entre revistas nacionais e internacionais">
+        <button type="button" data-escopo="" class="escopo-tab active inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold bg-ink text-folio border-t border-x border-ink transition">
+          <span>Todos</span>
+          <span id="tab-count-all" class="text-[11px] opacity-80">[112]</span>
+        </button>
+
+        <button type="button" data-escopo="Nacional" class="escopo-tab inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-medium bg-ledger/70 text-ink border-t border-x border-rule hover:bg-folio transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-botanical"></span>
+          <span>Nacionais</span>
+          <span id="tab-count-nacional" class="text-[11px] text-graphite">[59]</span>
+        </button>
+
+        <button type="button" data-escopo="Internacional" class="escopo-tab inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-medium bg-ledger/70 text-ink border-t border-x border-rule hover:bg-folio transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-prussian"></span>
+          <span>Internacionais</span>
+          <span id="tab-count-internacional" class="text-[11px] text-graphite">[53]</span>
+        </button>
+      </div>
+
+      <!-- Alternador de Exibição: Fichas vs. Índice Tabular -->
+      <div class="flex items-center gap-1 pb-2 font-mono text-[11px] uppercase tracking-wider">
+        <span class="text-graphite mr-1.5 hidden sm:inline">Vista:</span>
+        <button type="button" id="btn-view-cards" onclick="setViewMode('cards')" class="px-2.5 py-1 border border-ink bg-ink text-folio transition">
+          Fichas
+        </button>
+        <button type="button" id="btn-view-index" onclick="setViewMode('index')" class="px-2.5 py-1 border border-rule bg-folio text-graphite hover:text-ink transition">
+          Índice
+        </button>
+      </div>
+    </div>
+
+    <!-- Mesa de Filtros Lexicográficos -->
+    <section aria-label="Filtros de pesquisa" class="bg-folio border-x border-b border-rule p-5 sm:p-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Busca Textual -->
+        <div class="md:col-span-4">
+          <label for="filter-search" class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">
+            Busca Lexical
+          </label>
+          <div class="relative">
+            <input type="text" id="filter-search" placeholder="Título, instituição, tema ou periodicidade..."
+              class="archival-input w-full pl-3.5 pr-8 py-2 text-sm text-ink placeholder-graphite/60">
+            <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none font-mono text-xs text-graphite">⌕</span>
+          </div>
+        </div>
+
+        <!-- Filtro Titulação -->
+        <div class="md:col-span-3">
+          <label for="filter-titulacao" class="block font-mono text-[10px] uppercase tracking-widest text-rubric font-medium mb-1">
+            Perfil de Titulação
+          </label>
+          <select id="filter-titulacao" class="archival-input w-full px-3 py-2 text-xs font-mono text-ink border-rubric/50">
+            <option value="">Todas as titulações</option>
+            <option value="Graduando">Compatível: Graduando</option>
+            <option value="Mestrando">Compatível: Mestrando</option>
+            <option value="Doutorando" selected>Compatível: Doutorando</option>
+            <option value="Doutor">Compatível: Doutor</option>
+          </select>
+        </div>
+
+        <!-- Filtro Qualis 2021-2024 -->
+        <div class="md:col-span-2">
+          <label for="filter-qualis" class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">
+            Qualis 2021–2024
+          </label>
+          <select id="filter-qualis" class="archival-input w-full px-3 py-2 text-xs font-mono text-ink">
+            <option value="">Todos</option>
+            <option value="A1">Estrato A1</option>
+            <option value="A2">Estrato A2</option>
+            <option value="A3">Estrato A3</option>
+            <option value="A4">Estrato A4</option>
+            <option value="B1">Estrato B1</option>
+            <option value="VERIFICAR">A conferir</option>
+          </select>
+        </div>
+
+        <!-- Filtro Periodicidade -->
+        <div class="md:col-span-3">
+          <label for="filter-periodicidade" class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">
+            Regime / Periodicidade
+          </label>
+          <select id="filter-periodicidade" class="archival-input w-full px-3 py-2 text-xs font-mono text-ink">
+            <option value="">Todos os regimes</option>
+            <option value="continua">Publicação contínua</option>
+            <option value="periodica">Fascículos periódicos</option>
+            <option value="tematica">Chamadas / Dossiês temáticos</option>
+            <option value="aberta">Com prazo aberto cadastrado</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Colchetes de Subárea (Notação de Constituintes) e Ordenação -->
+      <div class="mt-5 pt-4 border-t border-dotted border-rule flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-1.5" id="area-chips">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-graphite mr-1">Domínios:</span>
+          <button type="button" data-area="" class="area-chip active px-2.5 py-1 font-mono text-[11px] bg-ink text-folio border border-ink transition">[Todas]</button>
+          <button type="button" data-area="Sintaxe" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Sintaxe]</button>
+          <button type="button" data-area="Sociolinguística" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Sociolinguística]</button>
+          <button type="button" data-area="Diacronia" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Diacronia]</button>
+          <button type="button" data-area="Fonologia" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Fonologia]</button>
+          <button type="button" data-area="Semântica" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Semântica]</button>
+          <button type="button" data-area="Análise do Discurso" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Análise do Discurso]</button>
+          <button type="button" data-area="Linguística Aplicada" class="area-chip px-2.5 py-1 font-mono text-[11px] bg-paper text-ink border border-rule hover:border-ink transition">[Linguística Aplicada]</button>
+        </div>
+
+        <div class="flex items-center gap-2 font-mono text-[11px]">
+          <label for="filter-sort" class="uppercase tracking-wider text-graphite">Ordem:</label>
+          <select id="filter-sort" class="archival-input px-2.5 py-1 text-xs font-mono text-ink">
+            <option value="qualis">Qualis 2021–2024</option>
+            <option value="deadline">Prazo mais próximo</option>
+            <option value="name">Alfabética (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Contagem de Resultados -->
+    <div class="flex items-center justify-between mb-5 pb-2 border-b border-rule">
+      <p class="font-mono text-xs text-graphite uppercase tracking-wider">
+        <strong id="results-count" class="text-ink font-semibold">0</strong> entradas compatíveis no catálogo
+      </p>
+      <button type="button" onclick="resetFilters()" id="btn-reset-filters" class="hidden font-mono text-xs uppercase tracking-wider text-rubric hover:underline font-medium">
+        ↺ Redefinir consulta
+      </button>
+    </div>
+
+    <!-- Grade de Periódicos (Fichas ou Índice Tabular) -->
+    <div id="journals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado via JS -->
+    </div>
+
+  </main>
+
+  <!-- Rodapé / Colofão Sintático -->
+  <footer class="bg-folio border-t-2 border-ink mt-20">
+
+    <!-- Faixa 1: Árvore Sintática -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Coluna Esquerda: Nota Editorial & Notação de Colchetes -->
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="font-display font-bold text-3xl text-ink leading-tight">
+            Estrutura hierárquica, da frase ao periódico.
+          </h2>
+          <p class="text-sm text-graphite leading-relaxed">
+            Assim como uma derivação sintática organiza constituintes em projeções funcionais e lexicais, este repertório articula periódicos nacionais e internacionais segundo sua política editorial, periodicidade e exigência de titulação.
+          </p>
+
+          <!-- Representação Linear em Colchetes Rotulados -->
+          <div class="bg-paper/80 border border-rule p-3.5 font-mono text-[11px] leading-relaxed text-ink overflow-x-auto">
+            <span class="text-rubric font-semibold">[<sub>CP</sub></span>
+            <span class="text-graphite">[<sub>C</sub>]</span>
+            <span class="text-rubric font-semibold">[<sub>TP</sub></span>
+            <span class="text-botanical">[<sub>DP<sub>j</sub></sub> <em>O catálogo</em>]</span>
+            <span>[<sub>T'</sub></span>
+            <span class="text-rubric">[<sub>T</sub> <em>reúne<sub>i</sub></em>]</span>
+            <span class="text-prussian">[<sub>VP</sub></span>
+            <span class="text-botanical">[<sub>DP</sub> ⟨t<sub>j</sub>⟩]</span>
+            <span class="text-prussian">[<sub>V'</sub> [<sub>V</sub> ⟨t<sub>i</sub>⟩]</span>
+            <span class="text-botanical">[<sub>DP</sub> <em>periódicos científicos</em>]</span><span class="text-prussian">]]</span><span>]</span><span class="text-rubric font-semibold">]]</span>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Diagrama SVG da Árvore Sintática -->
+        <div class="lg:col-span-7">
+          <figure class="bg-paper/60 border border-rule p-4 sm:p-6">
+            <svg class="w-full h-auto" viewBox="0 0 760 362" role="img" aria-label="Árvore sintática da sentença O catálogo reúne periódicos científicos, mostrando CP, C sem conjunto vazio, TP, movimento do sujeito DP de Spec,VP para Spec,TP e movimento de núcleo V para T.">
+              <defs>
+                <marker id="syntax-arrow-v" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8F2D24" />
+                </marker>
+                <marker id="syntax-arrow-dp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#244A3D" />
+                </marker>
+              </defs>
+
+              <!-- Ramos principais -->
+              <g stroke="#1C1917" stroke-width="1.35" stroke-linecap="square" fill="none">
+                <line x1="220" y1="32" x2="85" y2="62" />
+                <line x1="220" y1="32" x2="365" y2="62" />
+                <line x1="365" y1="84" x2="190" y2="114" />
+                <line x1="365" y1="84" x2="475" y2="114" />
+                <line x1="190" y1="136" x2="140" y2="166" />
+                <line x1="190" y1="136" x2="240" y2="166" />
+                <line x1="140" y1="188" x2="140" y2="208" />
+                <line x1="240" y1="188" x2="240" y2="208" />
+                <line x1="475" y1="136" x2="350" y2="166" />
+                <line x1="475" y1="136" x2="555" y2="166" />
+                <line x1="350" y1="188" x2="350" y2="208" />
+                <line x1="555" y1="188" x2="455" y2="218" />
+                <line x1="555" y1="188" x2="615" y2="218" />
+                <line x1="455" y1="240" x2="455" y2="253" />
+                <line x1="615" y1="240" x2="545" y2="268" />
+                <line x1="615" y1="240" x2="670" y2="268" />
+                <line x1="545" y1="290" x2="545" y2="302" />
+                <polygon points="670,290 600,309 740,309" stroke="#244A3D" stroke-width="1.25" fill="#244A3D" fill-opacity="0.04" />
+              </g>
+
+              <path d="M 448 276 Q 310 355 194 238" fill="none" stroke="#244A3D" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#syntax-arrow-dp)" />
+              <text x="282" y="332" text-anchor="middle" fill="#244A3D" font-family="'IBM Plex Mono', monospace" font-size="9.5" letter-spacing="0.05em">Spec,VP → Spec,TP</text>
+
+              <path d="M 535 322 Q 445 336 356 234" fill="none" stroke="#8F2D24" stroke-width="1.25" stroke-dasharray="3.5 3" marker-end="url(#syntax-arrow-v)" />
+              <text x="468" y="344" text-anchor="middle" fill="#8F2D24" font-family="'IBM Plex Mono', monospace" font-size="9.5" letter-spacing="0.08em">V → T</text>
+
+              <g font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">
+                <text x="220" y="24" fill="#8F2D24">CP</text>
+                <text x="85" y="76" fill="#57534E">C</text>
+                <text x="365" y="76" fill="#8F2D24">TP</text>
+                <text x="190" y="128" fill="#244A3D">DP<tspan baseline-shift="sub" font-size="9.5">j</tspan></text>
+                <text x="475" y="128" fill="#1C1917">T'</text>
+                <text x="140" y="180" fill="#244A3D">D</text>
+                <text x="240" y="180" fill="#244A3D">NP</text>
+                <text x="350" y="180" fill="#8F2D24">T</text>
+                <text x="555" y="180" fill="#1F3A56">VP</text>
+                <text x="455" y="232" fill="#244A3D">DP</text>
+                <text x="615" y="232" fill="#1F3A56">V'</text>
+                <text x="545" y="282" fill="#1F3A56">V</text>
+                <text x="670" y="282" fill="#244A3D">DP</text>
+              </g>
+
+              <g font-family="'Source Serif 4', Georgia, serif" font-size="14.5" font-style="italic" text-anchor="middle" fill="#1C1917">
+                <text x="140" y="224">O</text>
+                <text x="240" y="224">catálogo</text>
+                <text x="350" y="224">reúne<tspan baseline-shift="sub" font-size="10" font-family="'IBM Plex Mono', monospace" font-style="normal" fill="#8F2D24">i</tspan></text>
+                <text x="455" y="268" font-family="'IBM Plex Mono', monospace" font-style="normal" font-size="12.5" fill="#244A3D">⟨t<tspan baseline-shift="sub" font-size="9">j</tspan>⟩</text>
+                <text x="545" y="316" font-family="'IBM Plex Mono', monospace" font-style="normal" font-size="12.5" fill="#8F2D24">⟨t<tspan baseline-shift="sub" font-size="9">i</tspan>⟩</text>
+                <text x="670" y="326" font-size="13.5">periódicos científicos</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faixa 2: Curadoria / Autor (FUNDO PRETO ESCURO + FONTE BRANCA) -->
+    <div class="bg-[#0B0A09] text-white border-y border-neutral-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex items-center gap-5">
+        <img
+          src="https://drive.google.com/thumbnail?id=1_64ct0dY33uP3QmLN0-GncLgdz_UlJj9&sz=w400"
+          onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1_64ct0dY33uP3QmLN0-GncLgdz_UlJj9=w400';"
+          alt="Leonardo de Oliveira Schneider"
+          referrerpolicy="no-referrer"
+          loading="lazy"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-neutral-700 shadow-sm shrink-0"
+        >
+        <div class="min-w-0">
+          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 font-semibold block">
+            Curadoria &amp; Organização
+          </span>
+          <p class="font-display font-bold text-xl sm:text-2xl text-white leading-tight mt-0.5">
+            Leonardo de Oliveira Schneider
+          </p>
+          <p class="text-xs sm:text-sm text-neutral-200 mt-1 leading-snug">
+            Doutorando em Linguística (PPGLin/UFSC), focado em investigar os campos da Sintaxe Diacrônica e professor de Língua Portuguesa.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faixa 3: Barra Final de Créditos e Exportação -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div class="max-w-2xl">
+        <p class="font-display font-bold text-lg text-ink flex items-center gap-2">
+          <span class="text-rubric">§</span> Revistas de Linguística
+        </p>
+        <p class="text-xs text-graphite mt-1 leading-relaxed">
+          Os estratos exibidos se referem ao <strong>Qualis CAPES 2021–2024</strong> (referência histórica do quadriênio). Políticas de autoria, fluxos e chamadas temáticas podem sofrer alterações sem aviso prévio — consulte sempre a página oficial de diretrizes do periódico antes de submeter.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px] uppercase tracking-wider shrink-0">
+        <button type="button" onclick="openAutomationModal()" class="hidden text-rubric hover:underline font-semibold">Servidor Apps Script</button>
+        <button type="button" onclick="exportJSON()" class="px-3 py-1.5 border border-rule bg-paper hover:border-ink text-ink transition">
+          Exportar JSON ↓
+        </button>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- MODAL 1: Configurar Automação Google Sheets + Apps Script -->
+  <div id="modal-automation" class="fixed inset-0 z-50 hidden overflow-y-auto bg-ink/60 backdrop-blur-[2px] p-4 sm:p-6">
+    <div class="max-w-2xl mx-auto bg-folio border-2 border-ink my-10">
+      <div class="px-6 py-4 bg-paper border-b border-ink flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-rubric font-semibold block">Administração</span>
+          <h3 class="font-display text-2xl font-semibold text-ink">Conexão Google Sheets + Apps Script</h3>
+        </div>
+        <button type="button" onclick="closeAutomationModal()" class="px-2.5 py-1 border border-rule text-graphite hover:text-ink hover:border-ink font-mono text-xs">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm text-ink">
+        <div class="bg-paper border border-rule p-4">
+          <label for="apps-script-url-input" class="block font-mono text-[10px] uppercase tracking-widest text-graphite font-semibold mb-2">
+            URL do Web App (Google Apps Script)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="apps-script-url-input" placeholder="https://script.google.com/macros/s/.../exec"
+              class="archival-input flex-1 px-3.5 py-2 font-mono text-xs text-ink">
+            <button type="button" onclick="saveAppsScriptUrl()" class="px-4 py-2 bg-ink hover:bg-rubric text-folio font-mono text-xs uppercase tracking-wider transition shrink-0">
+              Salvar e Sincronizar
+            </button>
+          </div>
+          <p id="script-url-status" class="font-mono text-[11px] text-botanical mt-2.5">
+            Conectado por padrão à planilha oficial de monitoramento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Adicionar Nova Chamada / Revista -->
+  <div id="modal-add" class="fixed inset-0 z-50 hidden overflow-y-auto bg-ink/60 backdrop-blur-[2px] p-4 sm:p-6">
+    <div class="max-w-xl mx-auto bg-folio border-2 border-ink my-8">
+      <div class="px-6 py-4 bg-paper border-b border-ink flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-rubric font-semibold block">Nova Entrada Catalográfica</span>
+          <h3 class="font-display text-2xl font-semibold text-ink">Cadastrar Periódico ou Dossiê</h3>
+        </div>
+        <button type="button" onclick="closeAddModal()" class="px-2.5 py-1 border border-rule text-graphite hover:text-ink hover:border-ink font-mono text-xs">
+          ✕
+        </button>
+      </div>
+
+      <form id="add-journal-form" class="p-6 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Nome do Periódico *</label>
+            <input type="text" id="new-revista" required placeholder="Ex.: Cadernos de Linguística" class="archival-input w-full px-3.5 py-2">
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Qualis 21–24 *</label>
+            <select id="new-qualis" class="archival-input w-full px-3 py-2 font-mono text-xs">
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="A3">A3</option>
+              <option value="A4">A4</option>
+              <option value="B1">B1</option>
+              <option value="Verificar">Verificar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Instituição / Editora *</label>
+            <input type="text" id="new-instituicao" required placeholder="Ex.: UNICAMP, John Benjamins" class="archival-input w-full px-3.5 py-2">
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Âmbito *</label>
+            <select id="new-escopo" class="archival-input w-full px-3 py-2 font-mono text-xs">
+              <option value="Nacional">Nacional</option>
+              <option value="Internacional">Internacional</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Periodicidade Oficial *</label>
+            <input type="text" id="new-periodicidade" required placeholder="Ex.: Bimestral, Trimestral" class="archival-input w-full px-3.5 py-2">
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Titulação Mínima *</label>
+            <select id="new-nivel" class="archival-input w-full px-3 py-2 font-mono text-xs">
+              <option value="Sem restrição">Sem restrição formal</option>
+              <option value="Graduando">Graduando</option>
+              <option value="Mestrando">Mestrando</option>
+              <option value="Doutorando" selected>Doutorando</option>
+              <option value="Doutor">Exige Doutor</option>
+              <option value="Verificar">Verificar</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Escopo Editorial ou Dossiê *</label>
+          <textarea id="new-tema" rows="2" required placeholder="Descreva o escopo oficial e eventuais exigências de autoria..." class="archival-input w-full px-3.5 py-2"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Prazo de Chamada (opcional)</label>
+            <input type="date" id="new-prazo" class="archival-input w-full px-3.5 py-2 font-mono text-xs">
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-graphite mb-1">Link das Diretrizes *</label>
+            <input type="url" id="new-link" required placeholder="https://..." class="archival-input w-full px-3.5 py-2 font-mono text-xs">
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-rule flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-wider">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 border border-rule text-graphite hover:border-ink hover:text-ink">Cancelar</button>
+          <button type="submit" class="px-5 py-2 bg-rubric hover:bg-rubricDark text-folio font-semibold">Salvar Entrada</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Simulação / Pré-visualização do Alerta por E-mail -->
+  <div id="modal-email-preview" class="fixed inset-0 z-50 hidden overflow-y-auto bg-ink/60 backdrop-blur-[2px] p-4 sm:p-6">
+    <div class="max-w-2xl mx-auto bg-folio border-2 border-ink my-8">
+      <div class="px-6 py-4 bg-botanical text-folio flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/80 block">Simulação de Envio</span>
+          <h3 class="font-display text-2xl font-semibold">Pré-visualização do Boletim Automático</h3>
+        </div>
+        <button type="button" onclick="closeEmailPreview()" class="px-2.5 py-1 border border-folio/40 text-folio hover:bg-folio/10 font-mono text-xs">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm">
+        <div class="bg-paper border border-rule p-3.5 font-mono text-xs space-y-1 text-graphite">
+          <p><strong class="text-ink">DE:</strong> Revistas de Linguística</p>
+          <p><strong class="text-ink">PARA:</strong> <span id="preview-recipient">pesquisador@universidade.edu.br</span></p>
+          <p><strong class="text-ink">ASSUNTO:</strong> <span id="preview-subject">[Alerta Linguística] Chamadas compatíveis</span></p>
+        </div>
+        <div id="preview-body" class="border border-rule p-5 bg-white space-y-3 text-ink leading-relaxed max-h-[50vh] overflow-y-auto">
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="closeEmailPreview()" class="px-4 py-2 bg-ink text-folio font-mono text-xs uppercase tracking-wider">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-ink text-folio px-4 py-3 border border-rubric font-mono text-xs flex items-center gap-2.5 shadow-md">
+    <span class="w-2 h-2 bg-rubric shrink-0"></span>
+    <span id="toast-text">Mensagem</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HIERARQUIA DE TITULAÇÃO, SUBÁREAS E FALLBACK INICIAL AUDITADO
+    // =========================================================================
+    const NIVEL_RANK = {
+      'Sem restrição': 1,
+      'Graduando': 1,
+      'Mestrando': 2,
+      'Doutorando': 3,
+      'Doutor': 4,
+      'Verificar': 3
+    };
+
+    const AREA_KEYWORDS = {
+      'Sintaxe': ['sintaxe', 'syntax', 'syntactic', 'gramatica', 'gramatical', 'gerativ', 'morfossintaxe', 'morphosyntax', 'squibs', 'teoria e analise linguistica'],
+      'Sociolinguística': ['sociolinguistica', 'sociolinguistics', 'variacao', 'variation', 'politicas linguisticas', 'contato linguistico', 'mudanca linguistica'],
+      'Diacronia': ['diacronia', 'diachronic', 'diachronica', 'historica', 'historical', 'mudanca linguistica', 'language change', 'filologia', 'paleografia', 'fontes escritas', 'romanica', 'romane'],
+      'Fonologia': ['fonologia', 'phonology', 'fonetica', 'phonetics', 'prosodia', 'fala'],
+      'Semântica': ['semantica', 'semantics', 'pragmatica', 'pragmatics', 'lexicologia', 'cognitiva'],
+      'Análise do Discurso': ['discurso', 'discourse', 'enunciacao', 'texto', 'textuais', 'generos textuais', 'discursiva'],
+      'Linguística Aplicada': ['linguistica aplicada', 'applied linguistics', 'ensino', 'letramentos', 'multiletramentos', 'aquisicao', 'traducao', 'gestao educacional', 'lingua inglesa']
+    };
+
+    function normalizeText(str) {
+      if (!str) return '';
+      return String(str)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeQualis(q) {
+      const val = String(q || '').trim().toUpperCase();
+      if (!val || val === 'N/I' || val.includes('VERIFICAR')) return 'VERIFICAR';
+      return val;
+    }
+
+    function normalizeNivel(val) {
+      const txt = normalizeText(val || '');
+      if (!txt || txt.includes('verificar')) return 'Verificar';
+      if (txt.includes('sem restricao') || txt.includes('sem exigencia')) return 'Sem restrição';
+      if (txt.includes('graduand') || txt.includes('graduacao')) return 'Graduando';
+      if (txt.includes('mestrand') || txt.includes('mestrado')) return 'Mestrando';
+      if (txt.includes('doutorand') || txt.includes('doutorado')) return 'Doutorando';
+      if (txt.includes('doutor')) return 'Doutor';
+      return 'Verificar';
+    }
+
+    function normalizeEscopo(val) {
+      const txt = normalizeText(val || '');
+      if (txt.startsWith('internac')) return 'Internacional';
+      return 'Nacional';
+    }
+
+    function isNivelCompatible(userNivel, journalNivel) {
+      if (!userNivel) return true;
+      const uNorm = normalizeNivel(userNivel);
+      const jNorm = normalizeNivel(journalNivel);
+      const uRank = NIVEL_RANK[uNorm] || 3;
+      const jRank = NIVEL_RANK[jNorm] || 3;
+      return jRank <= uRank;
+    }
+
+    const INITIAL_JOURNALS = [
+      { id: 'cel-unicamp', revista: 'Cadernos de Estudos Linguísticos', qualis: 'A2', instituicao: 'Universidade Estadual de Campinas (UNICAMP)', nivelAceito: 'Doutorando', escopo: 'Nacional', periodicidade: 'Publicação contínua (volume anual, desde 2019)', statusRevisao: 'Verificado (Bateria 1)', prazoISO: '', tema: 'Sintaxe formal, variação sintática, diacronia, interfaces gramaticais e demais áreas dos Estudos Linguísticos.', link: 'https://periodicos.sbu.unicamp.br/ojs/index.php/cel/about/submissions' },
+      { id: 'relin-ufmg', revista: 'Revista de Estudos da Linguagem', qualis: 'A1', instituicao: 'Universidade Federal de Minas Gerais (UFMG)', nivelAceito: 'Mestrando', escopo: 'Nacional', periodicidade: 'Trimestral (fluxo contínuo suspenso em 01/10/2026)', statusRevisao: 'Verificado (Bateria 1)', prazoISO: '', tema: 'Teoria e Análise Linguística. Graduandos e graduados só podem submeter em coautoria com doutores.', link: 'https://periodicos.ufmg.br/index.php/relin/about/submissions' },
+      { id: 'laborhistorico', revista: 'Revista LaborHistórico', qualis: 'A2', instituicao: 'Universidade Federal do Rio de Janeiro (UFRJ)', nivelAceito: 'Doutorando', escopo: 'Nacional', periodicidade: 'Bimestral', statusRevisao: 'Verificado (periodicidade e escopo)', prazoISO: '', tema: 'Trabalho com fontes escritas, especialmente Filologia, Linguística Histórica, Paleografia, Literatura e História.', link: 'https://revistas.ufrj.br/index.php/lh/about/submissions' },
+      { id: 'working-papers-ufsc', revista: 'Working Papers em Linguística', qualis: 'A3', instituicao: 'Universidade Federal de Santa Catarina (UFSC)', nivelAceito: 'Doutorando', escopo: 'Nacional', periodicidade: 'Anual (números temáticos desde 2025)', statusRevisao: 'Verificado (periodicidade e escopo)', prazoISO: '', tema: 'Publica artigos, entrevistas, ensaios, traduções e resenhas de pesquisadores em formação e linguística.', link: 'https://periodicos.ufsc.br/index.php/workingpapers/about/submissions' },
+      { id: 'glossa-olh', revista: 'Glossa: a journal of general linguistics', qualis: 'A1', instituicao: 'Open Library of Humanities', nivelAceito: 'Sem restrição', escopo: 'Internacional', periodicidade: 'Publicação contínua (volume anual)', statusRevisao: 'Verificado (Bateria 3)', prazoISO: '', tema: 'Periódico internacional de acesso aberto diamante em linguística geral, teórica, experimental e diacrônica. Sem exigência formal de titulação.', link: 'https://www.glossa-journal.org/submissions/' },
+      { id: 'jhl-benjamins', revista: 'Journal of Historical Linguistics', qualis: 'A1', instituicao: 'John Benjamins Publishing Company', nivelAceito: 'Sem restrição', escopo: 'Internacional', periodicidade: 'Quadrimestral (3 fascículos/ano)', statusRevisao: 'Verificado (Bateria 3)', prazoISO: '', tema: 'Linguística histórica, sintaxe diacrônica, gramaticalização e contato linguístico. Avaliação cega sem restrição formal de titulação.', link: 'https://benjamins.com/catalog/jhl' }
+    ];
+
+    // =========================================================================
+    // 2. DATAS, PERIODICIDADE E MOTOR DE FILTRAGEM
+    // =========================================================================
+    function formatDeadlineInfo(prazoISO, periodicidade = '') {
+      if (!prazoISO) {
+        return {
+          label: periodicidade || 'Verificar no portal',
+          badge: null,
+          daysLeft: 9999,
+          isExpired: false
+        };
+      }
+
+      let rawStr = String(prazoISO).trim();
+      const isoMatch = /^(\d{4}-\d{2}-\d{2})/.exec(rawStr);
+      if (isoMatch) {
+        rawStr = isoMatch[1];
+      }
+
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawStr);
+      if (!match) {
+        return {
+          label: `Prazo: ${prazoISO}`,
+          badge: { text: 'Data inválida', class: 'bg-rubric/10 text-rubric border border-rubric/30' },
+          daysLeft: 9997,
+          isExpired: false,
+          invalidDate: true
+        };
+      }
+
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const deadlineDate = new Date(year, month - 1, day, 23, 59, 59);
+      const now = new Date();
+      const diffMs = deadlineDate - now;
+      const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      const formattedDate = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
+
+      if (daysLeft < 0) {
+        return {
+          label: `Encerrado em ${formattedDate}`,
+          badge: { text: 'Encerrado', class: 'bg-rubric/10 text-rubric border border-rubric/30' },
+          daysLeft: 9998,
+          isExpired: true
+        };
+      }
+
+      if (daysLeft <= 15) {
+        return {
+          label: `Até ${formattedDate}`,
+          badge: { text: `${daysLeft}d restantes`, class: 'bg-ochre/15 text-ochre border border-ochre/40' },
+          daysLeft,
+          isExpired: false
+        };
+      }
+
+      return {
+        label: `Até ${formattedDate}`,
+        badge: { text: `${daysLeft} dias`, class: 'bg-botanical/10 text-botanical border border-botanical/30' },
+        daysLeft,
+        isExpired: false
+      };
+    }
+
+    function matchPeriodicidadeFilter(item, filterVal) {
+      if (!filterVal) return true;
+      const perNorm = normalizeText(item.periodicidade || '');
+      const hasOpenDeadline = Boolean(item.prazoISO && !formatDeadlineInfo(item.prazoISO).isExpired);
+
+      if (filterVal === 'aberta') return hasOpenDeadline;
+      if (filterVal === 'continua') return perNorm.includes('continua') || perNorm.includes('continuo');
+      if (filterVal === 'tematica') return perNorm.includes('tematic');
+      if (filterVal === 'periodica') {
+        return /mensal|bimestral|trimestral|quadrimestral|semestral|anual|fasciculos/.test(perNorm) && !perNorm.includes('continua');
+      }
+      return true;
+    }
+
+    function queryJournals(sourceList, criteria = {}) {
+      const searchNorm = normalizeText(criteria.search || '');
+      const escopoFilter = String(criteria.escopo || '').trim();
+      const titulacaoFilter = String(criteria.titulacao || '').trim();
+      const qualisFilter = normalizeQualis(criteria.qualis || '');
+      const periodicidadeFilter = String(criteria.periodicidade || '').trim();
+      const areaRaw = String(criteria.area || '').trim();
+      const areaNorm = normalizeText(areaRaw);
+      const sortBy = criteria.sort || 'qualis';
+
+      const list = Array.isArray(sourceList) ? sourceList : [];
+
+      const filtered = list.filter(item => {
+        if (!item || typeof item !== 'object') return false;
+
+        const matchSearch = !searchNorm ||
+          normalizeText(item.revista).includes(searchNorm) ||
+          normalizeText(item.instituicao).includes(searchNorm) ||
+          normalizeText(item.tema).includes(searchNorm) ||
+          normalizeText(item.periodicidade).includes(searchNorm);
+
+        const itemEscopo = normalizeEscopo(item.escopo || 'Nacional');
+        const matchEscopo = !escopoFilter || itemEscopo === escopoFilter;
+        const matchTitulacao = !titulacaoFilter || isNivelCompatible(titulacaoFilter, item.nivelAceito || 'Verificar');
+        const matchQualis = !criteria.qualis || normalizeQualis(item.qualis) === qualisFilter;
+        const matchPer = matchPeriodicidadeFilter(item, periodicidadeFilter);
+
+        let matchArea = true;
+        if (areaNorm) {
+          const keywords = AREA_KEYWORDS[areaRaw] || [areaNorm];
+          const searchableText = normalizeText([item.revista, item.tema].join(' '));
+          matchArea = keywords.some(kw => searchableText.includes(normalizeText(kw)));
+        }
+
+        return matchSearch && matchEscopo && matchTitulacao && matchQualis && matchPer && matchArea;
+      });
+
+      const qualisRank = { A1: 1, A2: 2, A3: 3, A4: 4, B1: 5, VERIFICAR: 99 };
+      const sorted = [...filtered].sort((a, b) => {
+        if (sortBy === 'name') {
+          return normalizeText(a.revista).localeCompare(normalizeText(b.revista), 'pt-BR');
+        }
+        if (sortBy === 'deadline') {
+          const infoA = formatDeadlineInfo(a.prazoISO, a.periodicidade);
+          const infoB = formatDeadlineInfo(b.prazoISO, b.periodicidade);
+          if (infoA.daysLeft !== infoB.daysLeft) return infoA.daysLeft - infoB.daysLeft;
+        }
+        const rA = qualisRank[normalizeQualis(a.qualis)] || 99;
+        const rB = qualisRank[normalizeQualis(b.qualis)] || 99;
+        if (rA !== rB) return rA - rB;
+        return normalizeText(a.revista).localeCompare(normalizeText(b.revista), 'pt-BR');
+      });
+
+      return sorted;
+    }
+
+    // =========================================================================
+    // 3. ESTADO DA APLICAÇÃO E CONEXÃO COM O GOOGLE APPS SCRIPT
+    // =========================================================================
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbQNBjFuYv1CI0g19SyJrcYw6EeIdcOe9novJb9e_mZRaG77ndRW6YmfX41C7NNUSV/exec';
+
+    const STORAGE_KEYS = {
+      JOURNALS: 'monitor_linguistica_journals_v5',
+      SUBSCRIBERS: 'monitor_linguistica_subscribers_v2',
+      SCRIPT_URL: 'monitor_linguistica_script_url_v1'
+    };
+
+    let journals = [];
+    let subscribers = [];
+    let remoteSubscribersCount = null;
+    let appsScriptUrl = '';
+    try {
+      appsScriptUrl = localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || '';
+    } catch (e) {
+      appsScriptUrl = '';
+    }
+    if (!appsScriptUrl) {
+      appsScriptUrl = DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    let selectedEscopoTab = '';
+    let selectedAreaChip = '';
+    let currentViewMode = 'cards';
+    let lastDiagnosticReport = null;
+
+    function initState() {
+      try {
+        const savedJournals = localStorage.getItem(STORAGE_KEYS.JOURNALS);
+        if (savedJournals) {
+          const parsed = JSON.parse(savedJournals);
+          journals = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_JOURNALS];
+        } else {
+          journals = [...INITIAL_JOURNALS];
+        }
+
+        const savedSubs = localStorage.getItem(STORAGE_KEYS.SUBSCRIBERS);
+        if (savedSubs) {
+          subscribers = JSON.parse(savedSubs) || [];
+        }
+      } catch (e) {
+        journals = [...INITIAL_JOURNALS];
+        subscribers = [];
+      }
+
+      updateBackendIndicator();
+      updateStats();
+      renderJournals();
+      runDiagnosticSuite(false);
+
+      if (appsScriptUrl.startsWith('http')) {
+        syncWithGoogleSheets();
+      }
+    }
+
+    function persistJournals() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.JOURNALS, JSON.stringify(journals));
+      } catch (e) {}
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const btnCards = document.getElementById('btn-view-cards');
+      const btnIndex = document.getElementById('btn-view-index');
+      if (mode === 'cards') {
+        btnCards.className = 'px-2.5 py-1 border border-ink bg-ink text-folio transition';
+        btnIndex.className = 'px-2.5 py-1 border border-rule bg-folio text-graphite hover:text-ink transition';
+      } else {
+        btnIndex.className = 'px-2.5 py-1 border border-ink bg-ink text-folio transition';
+        btnCards.className = 'px-2.5 py-1 border border-rule bg-folio text-graphite hover:text-ink transition';
+      }
+      renderJournals();
+    }
+
+    // =========================================================================
+    // 4. RENDERIZAÇÃO (FICHAS CATALOGRÁFICAS E ÍNDICE TABULAR)
+    // =========================================================================
+    function getCurrentFilterCriteria() {
+      return {
+        search: document.getElementById('filter-search').value,
+        escopo: selectedEscopoTab,
+        titulacao: document.getElementById('filter-titulacao').value,
+        qualis: document.getElementById('filter-qualis').value,
+        periodicidade: document.getElementById('filter-periodicidade').value,
+        sort: document.getElementById('filter-sort').value,
+        area: selectedAreaChip
+      };
+    }
+
+    function getNivelBadgeMeta(nivel) {
+      const n = normalizeNivel(nivel);
+      if (n === 'Sem restrição') {
+        return { label: 'Sem restrição', style: 'text-botanical border-botanical/35 bg-botanical/[0.04]' };
+      }
+      if (n === 'Graduando') {
+        return { label: 'Graduando+', style: 'text-botanical border-botanical/35 bg-botanical/[0.04]' };
+      }
+      if (n === 'Mestrando') {
+        return { label: 'Mestrando+', style: 'text-prussian border-prussian/35 bg-prussian/[0.04]' };
+      }
+      if (n === 'Doutorando') {
+        return { label: 'Doutorando+', style: 'text-ink border-ink/35 bg-paper' };
+      }
+      if (n === 'Doutor') {
+        return { label: 'Exige Doutor', style: 'text-rubric border-rubric/35 bg-rubric/[0.04]' };
+      }
+      return { label: 'Verificar', style: 'text-ochre border-ochre/35 bg-ochre/[0.05]' };
+    }
+
+    function renderJournals() {
+      const criteria = getCurrentFilterCriteria();
+      const hasActiveFilters = Boolean(
+        criteria.search.trim() ||
+        criteria.escopo ||
+        criteria.titulacao !== 'Doutorando' ||
+        criteria.qualis ||
+        criteria.periodicidade ||
+        criteria.area
+      );
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasActiveFilters);
+
+      const filtered = queryJournals(journals, criteria);
+      document.getElementById('results-count').textContent = filtered.length;
+
+      const grid = document.getElementById('journals-grid');
+      if (filtered.length === 0) {
+        grid.className = 'block';
+        grid.innerHTML = `
+          <div class="bg-folio border border-ink p-12 text-center">
+            <p class="font-display text-2xl text-ink">Nenhuma entrada encontrada para esta combinação.</p>
+            <p class="text-sm text-graphite mt-2">Experimente alternar entre periódicos nacionais e internacionais ou ajustar o filtro de titulação.</p>
+            <button type="button" onclick="resetFilters()" class="mt-5 px-4 py-2 bg-rubric text-folio font-mono text-xs uppercase tracking-wider">Restaurar filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentViewMode === 'index') {
+        grid.className = 'block';
+        grid.innerHTML = `
+          <div class="bg-folio border border-rule overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-ink bg-paper font-mono text-[10px] uppercase tracking-widest text-graphite">
+                  <th class="py-3 px-4">№</th>
+                  <th class="py-3 px-4">Periódico &amp; Instituição</th>
+                  <th class="py-3 px-3">Âmbito</th>
+                  <th class="py-3 px-3">Qualis 21–24</th>
+                  <th class="py-3 px-3">Titulação</th>
+                  <th class="py-3 px-4">Periodicidade</th>
+                  <th class="py-3 px-4 text-right">Diretrizes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule text-sm">
+                ${filtered.map((j, idx) => {
+                  const num = String(idx + 1).padStart(2, '0');
+                  const qualisNorm = normalizeQualis(j.qualis);
+                  const nivelMeta = getNivelBadgeMeta(j.nivelAceito);
+                  const escopo = normalizeEscopo(j.escopo || 'Nacional');
+                  const deadline = formatDeadlineInfo(j.prazoISO, j.periodicidade || 'Verificar no portal');
+                  return `
+                    <tr class="hover:bg-paper/60 transition">
+                      <td class="py-3.5 px-4 font-mono text-xs text-graphite align-top">${num}</td>
+                      <td class="py-3.5 px-4 align-top">
+                        <div class="font-display font-bold text-lg text-ink leading-snug">${j.revista || 'Sem título'}</div>
+                        <div class="text-xs italic text-graphite">${j.instituicao || 'Instituição não informada'}</div>
+                      </td>
+                      <td class="py-3.5 px-3 align-top font-mono text-[11px]">
+                        <span class="${escopo === 'Internacional' ? 'text-prussian' : 'text-botanical'} font-semibold">
+                          ${escopo === 'Internacional' ? '[INT]' : '[NAC]'}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-3 align-top font-mono text-xs font-semibold text-ink">
+                        ${qualisNorm === 'VERIFICAR' ? '<span class="text-graphite font-normal">Verificar</span>' : qualisNorm}
+                      </td>
+                      <td class="py-3.5 px-3 align-top">
+                        <span class="inline-block px-2 py-0.5 border font-mono text-[10px] uppercase tracking-wide ${nivelMeta.style}">
+                          ${nivelMeta.label}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-4 align-top text-xs text-ink max-w-xs">
+                        ${deadline.label}
+                      </td>
+                      <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                        <a href="${j.link || '#'}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-rubric hover:underline font-medium">
+                          Abrir ↗
+                        </a>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+      grid.innerHTML = filtered.map((j, idx) => {
+        const entryNumber = String(idx + 1).padStart(2, '0');
+        const qualisNorm = normalizeQualis(j.qualis);
+        const qualisStamp = qualisNorm === 'VERIFICAR'
+          ? '<span class="px-2 py-0.5 border border-rule bg-paper text-graphite font-mono text-[10px] uppercase tracking-wider">Q21–24: Verificar</span>'
+          : `<span class="px-2 py-0.5 bg-ink text-folio font-mono text-[10px] uppercase tracking-wider font-semibold">Q21–24 · ${qualisNorm}</span>`;
+
+        const nivelMeta = getNivelBadgeMeta(j.nivelAceito);
+        const escopo = normalizeEscopo(j.escopo || 'Nacional');
+        const escopoBorder = escopo === 'Internacional' ? 'border-t-prussian' : 'border-t-botanical';
+        const escopoCode = escopo === 'Internacional'
+          ? '<span class="font-mono text-[11px] font-semibold text-prussian">[INT]</span>'
+          : '<span class="font-mono text-[11px] font-semibold text-botanical">[NAC]</span>';
+
+        const periodicidade = j.periodicidade || 'Verificar no portal';
+        const deadline = formatDeadlineInfo(j.prazoISO, periodicidade);
+        const hasOpenCall = Boolean(j.prazoISO && !deadline.isExpired);
+
+        const revText = String(j.statusRevisao || '').trim();
+        const isFullyVerified = normalizeText(revText).startsWith('verificado');
+
+        return `
+          <article class="editorial-card border border-rule border-t-2 ${escopoBorder} p-6 flex flex-col justify-between">
+            <div>
+              <!-- Cabeçalho Catalográfico -->
+              <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-dotted border-rule">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] text-graphite">№ ${entryNumber}</span>
+                  ${escopoCode}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${qualisStamp}
+                </div>
+              </div>
+
+              <!-- Título & Instituição -->
+              <h3 class="font-display text-2xl font-bold text-ink leading-[1.15]">
+                ${j.revista || 'Periódico sem título'}
+              </h3>
+              <p class="text-xs italic text-graphite mt-1">
+                ${j.instituicao || 'Instituição não informada'}
+              </p>
+
+              <!-- Ementa / Escopo -->
+              <p class="text-[14px] text-ink/85 mt-4 leading-relaxed">
+                ${j.tema || 'Escopo não detalhado.'}
+              </p>
+            </div>
+
+            <!-- Glosa Técnica / Rodapé da Ficha -->
+            <div class="mt-6 pt-4 border-t border-rule space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-graphite block">
+                    ${hasOpenCall ? 'Chamada Aberta' : 'Periodicidade'}
+                  </span>
+                  <span class="text-xs font-medium text-ink block leading-snug mt-0.5">
+                    ${deadline.label}
+                  </span>
+                  ${deadline.badge ? `<span class="inline-block mt-1 px-1.5 py-0.5 font-mono text-[10px] ${deadline.badge.class}">${deadline.badge.text}</span>` : ''}
+                </div>
+                <div class="border-l border-dotted border-rule pl-3">
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-graphite block">
+                    Titulação
+                  </span>
+                  <span class="inline-block mt-1 px-2 py-0.5 border font-mono text-[10px] uppercase tracking-wide ${nivelMeta.style}">
+                    ${nivelMeta.label}
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-dotted border-rule flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] ${isFullyVerified ? 'text-botanical' : 'text-ochre'}">
+                  ${revText ? (isFullyVerified ? '● Auditado no portal' : '◐ Revisão parcial') : ''}
+                </span>
+                <a href="${j.link || '#'}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-rubric hover:text-ink font-semibold transition">
+                  <span>Diretrizes</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStats() {
+      const total = journals.length;
+      const nacionais = journals.filter(j => normalizeEscopo(j.escopo) === 'Nacional').length;
+      const internacionais = journals.filter(j => normalizeEscopo(j.escopo) === 'Internacional').length;
+      const totalInscritos = remoteSubscribersCount !== null
+        ? remoteSubscribersCount
+        : subscribers.length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-nacionais').textContent = nacionais;
+      document.getElementById('stat-internacionais').textContent = internacionais;
+      document.getElementById('stat-inscritos').textContent = totalInscritos;
+
+      document.getElementById('tab-count-all').textContent = `[${total}]`;
+      document.getElementById('tab-count-nacional').textContent = `[${nacionais}]`;
+      document.getElementById('tab-count-internacional').textContent = `[${internacionais}]`;
+    }
+
+    // =========================================================================
+    // 5. DIAGNÓSTICO DE BUSCA E CONFLITOS
+    // =========================================================================
+    function toggleDiagnosticPanel() {
+      const panel = document.getElementById('diagnostic-panel');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      if (isHidden && !lastDiagnosticReport) {
+        runDiagnosticSuite(true);
+      }
+    }
+
+    function clearDiagnosticReport() {
+      lastDiagnosticReport = null;
+      document.getElementById('diag-combos-count').textContent = '0';
+      document.getElementById('diag-errors-count').textContent = '0';
+      document.getElementById('diag-warnings-count').textContent = '0';
+      document.getElementById('diag-empty-combos-count').textContent = '0';
+      document.getElementById('btn-autofix-issues').classList.add('hidden');
+      document.getElementById('diagnostic-findings').innerHTML =
+        '<p class="text-graphite py-4 text-center">Relatório limpo. Clique em <strong>Rodar Bateria</strong> para executar novamente.</p>';
+    }
+
+    function runDiagnosticSuite(notifyUser = false) {
+      const findings = [];
+      let totalCombosTested = 0;
+      let emptyCombosCount = 0;
+
+      journals.forEach((j, index) => {
+        const prefix = `[№ ${String(index + 1).padStart(2, '0')} — ${j.revista || 'Sem nome'}]`;
+        if (!j.revista || !String(j.revista).trim()) {
+          findings.push({ severity: 'error', msg: `${prefix} Título vazio.` });
+        }
+        if (!j.link || !/^https?:\/\//i.test(String(j.link).trim())) {
+          findings.push({ severity: 'error', msg: `${prefix} Link inválido.` });
+        }
+        const deadline = formatDeadlineInfo(j.prazoISO, j.periodicidade);
+        if (deadline.invalidDate) {
+          findings.push({ severity: 'error', msg: `${prefix} Data inválida (${j.prazoISO}).` });
+        } else if (deadline.isExpired) {
+          findings.push({ severity: 'error', msg: `${prefix} Prazo encerrado (${j.prazoISO}).` });
+        }
+        if (normalizeQualis(j.qualis) === 'VERIFICAR' || normalizeNivel(j.nivelAceito) === 'Verificar') {
+          findings.push({ severity: 'warning', msg: `${prefix} Qualis ou titulação marcados como "Verificar".` });
+        }
+      });
+
+      const escopos = ['', 'Nacional', 'Internacional'];
+      const titulacoes = ['', 'Graduando', 'Mestrando', 'Doutorando', 'Doutor'];
+      const periodicidades = ['', 'continua', 'periodica', 'tematica'];
+
+      for (const escopo of escopos) {
+        for (const titulacao of titulacoes) {
+          for (const periodicidade of periodicidades) {
+            totalCombosTested++;
+            const res = queryJournals(journals, { search: '', escopo, titulacao, qualis: '', periodicidade, area: '', sort: 'qualis' });
+            if (res.length === 0) emptyCombosCount++;
+          }
+        }
+      }
+
+      const errorCount = findings.filter(f => f.severity === 'error').length;
+      const warningCount = findings.filter(f => f.severity === 'warning').length;
+      lastDiagnosticReport = { totalCombosTested, errorCount, warningCount, emptyCombosCount, findings };
+
+      document.getElementById('diag-combos-count').textContent = totalCombosTested.toLocaleString('pt-BR');
+      document.getElementById('diag-errors-count').textContent = errorCount;
+      document.getElementById('diag-warnings-count').textContent = warningCount;
+      document.getElementById('diag-empty-combos-count').textContent = emptyCombosCount.toLocaleString('pt-BR');
+
+      const badge = document.getElementById('diagnostic-badge');
+      if (errorCount > 0) {
+        badge.textContent = errorCount;
+        badge.classList.remove('hidden');
+        document.getElementById('btn-autofix-issues').classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        document.getElementById('btn-autofix-issues').classList.add('hidden');
+      }
+
+      const findingsEl = document.getElementById('diagnostic-findings');
+      if (findings.length === 0) {
+        findingsEl.innerHTML = `<div class="p-4 bg-botanical/10 border border-botanical/30 text-botanical">Nenhum erro ou pendência encontrada em ${totalCombosTested} combinações testadas.</div>`;
+      } else {
+        findingsEl.innerHTML = findings.map(f => {
+          const isErr = f.severity === 'error';
+          return `<div class="p-3 border ${isErr ? 'bg-rubric/5 border-rubric/30 text-rubric' : 'bg-ochre/10 border-ochre/30 text-ochre'}">${f.msg}</div>`;
+        }).join('');
+      }
+
+      if (notifyUser) {
+        showToast(`Diagnóstico: ${errorCount} erro(s) e ${warningCount} pendência(s).`);
+      }
+    }
+
+    function autoFixAllIssues() {
+      journals = journals.filter(j => j && String(j.revista || '').trim()).map(item => {
+        const info = formatDeadlineInfo(item.prazoISO, item.periodicidade);
+        return {
+          ...item,
+          prazoISO: (info.invalidDate || info.isExpired) ? '' : item.prazoISO
+        };
+      });
+      persistJournals();
+      renderJournals();
+      updateStats();
+      runDiagnosticSuite(false);
+      showToast('Inconsistências de data corrigidas.');
+    }
+
+    // =========================================================================
+    // 6. INSCRIÇÃO DE E-MAIL E SINCRONIZAÇÃO COM GOOGLE SHEETS
+    // =========================================================================
+    document.getElementById('subscribe-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('subscriber-email');
+      const titulacaoSelect = document.getElementById('subscriber-titulacao');
+      const areaSelect = document.getElementById('subscriber-area');
+      const btn = document.getElementById('btn-subscribe');
+
+      const email = emailInput.value.trim().toLowerCase();
+      const titulacao = titulacaoSelect.value;
+      const area = areaSelect.value;
+
+      if (!email || !email.includes('@')) {
+        showFeedback('Por favor, insira um endereço de e-mail válido.', 'error');
+        return;
+      }
+
+      document.getElementById('filter-titulacao').value = titulacao;
+      renderJournals();
+
+      btn.disabled = true;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>Registrando...</span>';
+
+      if (appsScriptUrl.startsWith('http')) {
+        try {
+          const response = await fetch(appsScriptUrl, {
+            method: 'POST',
+            body: JSON.stringify({ email, area, titulacao })
+          });
+          const data = await response.json();
+          if (data.status === 'sucesso') {
+            const isNewRemote = data.mensagem !== 'Preferências atualizadas.';
+            saveLocalSubscriber(email, area, titulacao, isNewRemote);
+            showFeedback(data.mensagem, 'success');
+            emailInput.value = '';
+          } else {
+            showFeedback(data.mensagem || 'Não foi possível concluir o cadastro.', 'warning');
+          }
+        } catch (err) {
+          saveLocalSubscriber(email, area, titulacao, false);
+          showFeedback('Salvo localmente no navegador. Verifique a implantação do Apps Script.', 'warning');
+          emailInput.value = '';
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+        return;
+      }
+
+      setTimeout(() => {
+        saveLocalSubscriber(email, area, titulacao, true);
+        showFeedback(`Inscrição confirmada para ${email} (${titulacao} • ${area}).`, 'success');
+        emailInput.value = '';
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }, 300);
+    });
+
+    function saveLocalSubscriber(email, area, titulacao, isNewRemote = true) {
+      const existing = subscribers.find(s => s.email === email);
+      if (existing) {
+        existing.area = area;
+        existing.titulacao = titulacao;
+      } else {
+        subscribers.push({ email, area, titulacao, date: new Date().toISOString() });
+      }
+      if (isNewRemote && remoteSubscribersCount !== null) {
+        remoteSubscribersCount++;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.SUBSCRIBERS, JSON.stringify(subscribers));
+      } catch (e) {}
+      updateStats();
+    }
+
+    function showFeedback(message, type) {
+      const el = document.getElementById('subscribe-feedback');
+      el.className = 'mt-3.5 p-3 font-mono text-xs leading-relaxed border';
+      if (type === 'success') el.classList.add('bg-botanical/10', 'text-botanical', 'border-botanical/40');
+      else if (type === 'warning') el.classList.add('bg-ochre/10', 'text-ochre', 'border-ochre/40');
+      else el.classList.add('bg-rubric/10', 'text-rubric', 'border-rubric/40');
+      el.textContent = message;
+    }
+
+    async function syncWithGoogleSheets() {
+      if (!appsScriptUrl.startsWith('http')) return;
+      try {
+        const res = await fetch(appsScriptUrl);
+        const payload = await res.json();
+        const remoteData = Array.isArray(payload)
+          ? payload
+          : (payload && Array.isArray(payload.registros) ? payload.registros : []);
+
+        if (payload && typeof payload.totalInscritos === 'number') {
+          remoteSubscribersCount = payload.totalInscritos;
+        }
+
+        if (remoteData.length > 0) {
+          journals = remoteData.map((item, idx) => ({
+            id: 'remote-' + idx,
+            revista: item.revista,
+            qualis: item.qualis || 'Verificar',
+            instituicao: item.instituicao || 'Periódico Indexado',
+            nivelAceito: normalizeNivel(item.nivelAceito || 'Verificar'),
+            escopo: normalizeEscopo(item.escopo || 'Nacional'),
+            periodicidade: item.periodicidade || item.status || 'Verificar no portal',
+            statusRevisao: item.statusRevisao || '',
+            prazoISO: item.prazo || '',
+            tema: item.tema || '',
+            link: item.link || '#'
+          }));
+          persistJournals();
+        }
+        renderJournals();
+        updateStats();
+        runDiagnosticSuite(false);
+        document.getElementById('sync-status-label').textContent = 'Sincronizado • Sheets';
+      } catch (e) {
+        console.warn('Falha ao buscar dados do Apps Script:', e);
+      }
+    }
+
+    // =========================================================================
+    // 7. SIMULAÇÃO DE BOLETIM POR TITULAÇÃO
+    // =========================================================================
+    function simulateDigestEmail() {
+      const lastSub = subscribers.length > 0 ? subscribers[subscribers.length - 1] : null;
+      const titulacao = lastSub ? lastSub.titulacao : document.getElementById('subscriber-titulacao').value;
+      document.getElementById('preview-recipient').textContent = lastSub ? lastSub.email : 'pesquisador@universidade.edu.br';
+      document.getElementById('preview-subject').textContent = `[Alerta Linguística — ${titulacao}] Chamadas compatíveis com seu perfil`;
+
+      const compativeis = journals.filter(j => isNivelCompatible(titulacao, j.nivelAceito)).slice(0, 4);
+      const bodyEl = document.getElementById('preview-body');
+
+      bodyEl.innerHTML = `
+        <p class="font-display text-2xl text-ink font-semibold border-b border-rule pb-2">Boletim Personalizado (${titulacao})</p>
+        <p class="text-sm text-graphite">Selecionamos <strong>${compativeis.length} periódicos</strong> compatíveis com o nível <strong>${titulacao}</strong>:</p>
+        <div class="space-y-3 pt-1">
+          ${compativeis.map(c => `
+            <div class="p-3.5 bg-folio border border-rule text-xs">
+              <div class="flex items-center justify-between font-semibold text-ink gap-2">
+                <span class="font-display text-base">${c.revista}</span>
+                <span class="font-mono text-[10px] text-botanical shrink-0">${formatDeadlineInfo(c.prazoISO, c.periodicidade).label}</span>
+              </div>
+              <p class="font-mono text-[10px] text-graphite mt-0.5">${c.escopo} • Qualis 21–24: ${c.qualis}</p>
+              <p class="text-ink/85 mt-1.5 leading-relaxed">${c.tema}</p>
+              <a href="${c.link}" target="_blank" class="inline-block mt-2 font-mono text-[11px] text-rubric font-semibold hover:underline">Acessar diretrizes ↗</a>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('modal-email-preview').classList.remove('hidden');
+    }
+
+    function closeEmailPreview() {
+      document.getElementById('modal-email-preview').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 8. CADASTRO MANUAL, ABAS E CONTROLES DE ADMIN
+    // =========================================================================
+    function openAddModal() {
+      document.getElementById('modal-add').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('modal-add').classList.add('hidden');
+    }
+
+    document.getElementById('add-journal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prazoVal = document.getElementById('new-prazo').value;
+
+      const newEntry = {
+        id: 'custom-' + Date.now(),
+        revista: document.getElementById('new-revista').value.trim(),
+        qualis: document.getElementById('new-qualis').value,
+        instituicao: document.getElementById('new-instituicao').value.trim(),
+        nivelAceito: normalizeNivel(document.getElementById('new-nivel').value),
+        escopo: normalizeEscopo(document.getElementById('new-escopo').value),
+        periodicidade: document.getElementById('new-periodicidade').value.trim(),
+        statusRevisao: 'Adicionado manualmente',
+        prazoISO: prazoVal,
+        tema: document.getElementById('new-tema').value.trim(),
+        link: document.getElementById('new-link').value.trim()
+      };
+
+      journals.unshift(newEntry);
+      persistJournals();
+      renderJournals();
+      updateStats();
+      closeAddModal();
+      e.target.reset();
+      showToast('Periódico adicionado ao catálogo.');
+    });
+
+    function openAutomationModal() {
+      document.getElementById('apps-script-url-input').value = appsScriptUrl;
+      document.getElementById('modal-automation').classList.remove('hidden');
+    }
+
+    function closeAutomationModal() {
+      document.getElementById('modal-automation').classList.add('hidden');
+    }
+
+    function saveAppsScriptUrl() {
+      const val = document.getElementById('apps-script-url-input').value.trim();
+      appsScriptUrl = val || DEFAULT_APPS_SCRIPT_URL;
+      try {
+        localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, appsScriptUrl);
+      } catch (e) {}
+      updateBackendIndicator();
+      syncWithGoogleSheets();
+      showToast('URL sincronizada.');
+    }
+
+    function updateBackendIndicator() {
+      const el = document.getElementById('backend-mode-indicator');
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-botanical"></span> Alertas automáticos ativos`;
+    }
+
+    function updateEscopoTabStyles(activeBtn) {
+      document.querySelectorAll('.escopo-tab').forEach(b => {
+        b.classList.remove('bg-ink', 'text-folio', 'border-ink', 'font-semibold');
+        b.classList.add('bg-ledger/70', 'text-ink', 'border-rule', 'font-medium');
+        const countEl = b.querySelector('span:last-child');
+        if (countEl) {
+          countEl.classList.remove('opacity-80');
+          countEl.classList.add('text-graphite');
+        }
+      });
+      activeBtn.classList.remove('bg-ledger/70', 'text-ink', 'border-rule', 'font-medium');
+      activeBtn.classList.add('bg-ink', 'text-folio', 'border-ink', 'font-semibold');
+      const activeCount = activeBtn.querySelector('span:last-child');
+      if (activeCount) {
+        activeCount.classList.remove('text-graphite');
+        activeCount.classList.add('opacity-80');
+      }
+    }
+
+    function updateAreaChipStyles(activeBtn) {
+      document.querySelectorAll('.area-chip').forEach(b => {
+        b.classList.remove('bg-ink', 'text-folio', 'border-ink');
+        b.classList.add('bg-paper', 'text-ink', 'border-rule');
+      });
+      activeBtn.classList.remove('bg-paper', 'text-ink', 'border-rule');
+      activeBtn.classList.add('bg-ink', 'text-folio', 'border-ink');
+    }
+
+    document.querySelectorAll('.escopo-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateEscopoTabStyles(btn);
+        selectedEscopoTab = btn.dataset.escopo;
+        renderJournals();
+      });
+    });
+
+    document.getElementById('filter-search').addEventListener('input', renderJournals);
+    document.getElementById('filter-titulacao').addEventListener('change', renderJournals);
+    document.getElementById('filter-qualis').addEventListener('change', renderJournals);
+    document.getElementById('filter-periodicidade').addEventListener('change', renderJournals);
+    document.getElementById('filter-sort').addEventListener('change', renderJournals);
+
+    document.querySelectorAll('.area-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateAreaChipStyles(btn);
+        selectedAreaChip = btn.dataset.area;
+        renderJournals();
+      });
+    });
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-titulacao').value = 'Doutorando';
+      document.getElementById('filter-qualis').value = '';
+      document.getElementById('filter-periodicidade').value = '';
+      document.getElementById('filter-sort').value = 'qualis';
+      selectedAreaChip = '';
+      selectedEscopoTab = '';
+
+      updateEscopoTabStyles(document.querySelectorAll('.escopo-tab')[0]);
+      updateAreaChipStyles(document.querySelectorAll('.area-chip')[0]);
+      renderJournals();
+    }
+
+    function exportJSON() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(journals, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', 'revistas-linguistica-catalogo.json');
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function revealAutomationForAdmin() {
+      const isAdminUrl = new URLSearchParams(window.location.search).get('admin') === '1';
+      if (!isAdminUrl) return;
+      document.querySelectorAll('[onclick*="openAutomationModal()"]').forEach(el => {
+        el.classList.remove('hidden');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') {
+        document.querySelectorAll('[onclick*="openAutomationModal()"]').forEach(el => {
+          el.classList.toggle('hidden');
+        });
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initState();
+      revealAutomationForAdmin();
+    });
+  </script>
+</body>
+</html>
